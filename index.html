@@ -100,10 +100,7 @@ header .ghost{color:#fff}
 <div class="tip"><p><strong>Your values:</strong> <span id="rv"></span></p><p><strong>What they stand for:</strong> <span id="rs"></span></p></div>
 <div data-f="match" data-min="10" data-l="Where do you two line up?"></div>
 <div data-f="mis" data-min="10" data-l="Where don't you?" data-h="No job is perfect. Hours, location, pay, something you read in the reviews."></div>
-<fieldset><legend>Is this the job you want to chase for the first five weeks?</legend>
-<label class="chk"><input type="radio" name="fit" value="yes"><span>Yes, this is my dream job.</span></label>
-<label class="chk"><input type="radio" name="fit" value="no"><span>No, not after what I found.</span></label></fieldset>
-<div id="nofit" class="pale" hidden><p><strong>Good call.</strong> Better to find out now than in Week 5. Go find a better dream. Your values and your story stay put.</p><button type="button" class="ghost" id="again">Clear this one and go back to Stop 2</button></div></section>
+</section>
 
 <section class="card" id="s6"><p class="kick">STOP 6</p><h2>Make your speaking notes</h2>
 <p>Boil each answer down to a few words that jog your memory. <strong>12 words max.</strong> If you write full sentences, you'll read them, and I'll hear it.</p>
@@ -521,7 +518,6 @@ function problems(){const p=[],add=(s,t)=>p.push([s,t]);
  if(!words(S.first).length||!words(S.last).length)add(0,"Your first and last name");if(!S.prog)add(0,"Your program");
  $$("[data-f]").forEach(b=>{if(!status(b.dataset.f)[0])add(+b.closest("section").id[1],LAB[b.dataset.f])});
  if(!(S.c1&&S.c2&&S.c3))add(3,"All three checkboxes");
- if(S.fit!=="yes")add(5,S.fit==="no"?"You said no to this job, so find a new dream job":"Yes or no: is this the job you want to chase");
  CUES.forEach(c=>{if(!cueStatus(c[0])[0])add(6,"Note: "+c[2])});return p}
 function sites(){const l=PROGS[S.prog]||[],li=x=>`<li><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>: ${x[2]}</li>`;
  $("#sitehead").textContent=l.length?"Places to look: "+S.prog:"Places to look";$("#sites").innerHTML=l.concat(GEN).map(li).join("")}
@@ -529,15 +525,12 @@ const nameOf=x=>words(x).join("").replace(/[^\p{L}\p{N}]/gu,"");
 function paint(){$("#postname").textContent=(nameOf(S.first)+nameOf(S.last)||"FirstNameLastName")+"_JobPosting.pdf";Object.keys(MIN).forEach(id=>{const n=$("#"+id+"_n");if(n)nud(n,status(id))});
  CUES.forEach(c=>{nud($("#"+c[0]+"_n"),cueStatus(c[0]));$("#"+c[0]+"_s").textContent=c[3]()?"You wrote: "+c[3]():"Nothing yet. Go back and answer this one first."});
  $("#rv").textContent=[S.v1,S.v2].filter(Boolean).join(", ")||"Finish Stop 1 first.";$("#rs").textContent=S.stand||"Finish Stop 4 first.";
- $("#nofit").hidden=S.fit!=="no";
  const p=problems();$$("#prog a").forEach((a,i)=>{const d=!p.some(x=>x[0]===i+1);a.classList.toggle("done",d);a.setAttribute("aria-label","Stop "+(i+1)+", "+NAMES[i]+(d?", done":", not done"))});
  if(!p.length)$("#missing").textContent=""}
-function fill(){IDS.forEach(i=>$("#"+i).value=S[i]||"");$("#prog_sel").value=S.prog||"";$$("[data-c]").forEach(c=>c.checked=!!S[c.dataset.c]);$$("[name=fit]").forEach(r=>r.checked=S.fit===r.value);sites();paint()}
+function fill(){IDS.forEach(i=>$("#"+i).value=S[i]||"");$("#prog_sel").value=S.prog||"";$$("[data-c]").forEach(c=>c.checked=!!S[c.dataset.c]);sites();paint()}
 IDS.forEach(i=>$("#"+i).addEventListener("input",e=>{S[i]=e.target.value;$("#done").textContent="";save();paint()}));
 $("#prog_sel").onchange=e=>{S.prog=e.target.value;save();sites();paint()};
 $$("[data-c]").forEach(c=>c.onchange=()=>{S[c.dataset.c]=c.checked;save();paint()});
-$$("[name=fit]").forEach(r=>r.onchange=()=>{S.fit=r.value;save();paint()});
-$("#again").onclick=()=>{["job","co","url","why","c1","c2","c3","where","stand","proof","match","mis","fit","n_why","n_co","n_match","n_mis"].forEach(k=>delete S[k]);save();fill();$("#s2").scrollIntoView();$("#job").focus({preventScroll:true})};
 let armed=0;$("#clear").onclick=e=>{if(!armed){armed=1;e.target.textContent="Click again to erase all your answers";setTimeout(()=>{armed=0;e.target.textContent="Clear everything"},5000);return}
  armed=0;e.target.textContent="Clear everything";S={};save();fill();$("#done").textContent="";$("#missing").textContent="";scrollTo(0,0)};
 $("#theme").onclick=e=>{const d=document.documentElement.dataset.theme!=="dark";document.documentElement.dataset.theme=d?"dark":"light";e.target.textContent=d?"Switch to light mode":"Switch to dark mode"};
@@ -555,7 +548,7 @@ function makePDF(){const {jsPDF}=window.jspdf,d=new jsPDF({unit:"pt",format:"let
  const show=t=>{need(24);put("SHOW ON SCREEN: "+t,11.5,1,NAVY,12,8)};
  part("Part 1: What do you value?");cue("My two values",S.n_val);cue("My story",S.n_story);
  part("Part 2: What is the job, and who is the company?");show("the job posting");cue(S.job+", "+S.co,S.n_why);show("their values or mission page");cue("What they stand for",S.n_co);
- part("Part 3: Does this fit you?");cue("Where we line up",S.n_match);cue("Where we don't",S.n_mis);cue("My answer","Yes, this is the job I am chasing.");
+ part("Part 3: Does this fit you?");cue("Where we line up",S.n_match);cue("Where we don't",S.n_mis);need(24);put("SAY: why this is still your dream job",11.5,1,NAVY,12,8);
  d.addPage();top("My Workshop Answers",nm+"  |  TGE 1158/1159, Week 1");
  const qa=(q,a)=>{need(40);put(q,10.5,1,"#b84300",0,1);put(a,11,0,TX,0,6)};
  const sec=t=>{y+=2;need(86);put(t,13.5,1,NAVY,0,2)};
@@ -563,7 +556,7 @@ function makePDF(){const {jsPDF}=window.jspdf,d=new jsPDF({unit:"pt",format:"let
  sec("Stop 2: My dream job");qa("My dream job and company",S.job+", "+S.co);qa("Link",S.url);qa("Why this is the dream",S.why);
  sec("Stop 3: Is it real?");qa("Checked off by the student","Found on the company's own website. No warning signs. Saved as a PDF.");
  sec("Stop 4: The company");qa("Where I found their values or mission",S.where);qa("What they stand for, in my words",S.stand);qa("What I found outside their website",S.proof);
- sec("Stop 5: Does it fit?");qa("Where we line up",S.match);qa("Where we don't",S.mis);qa("Is this the job I am chasing for the first five weeks?","Yes");
+ sec("Stop 5: Does it fit?");qa("Where we line up",S.match);qa("Where we don't",S.mis);
  const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i).setFont("L","normal").setFontSize(9).setTextColor(GR).text(clean(nm)+"  |  Page "+i+" of "+n,M,766)}
  const f=x=>words(x).join("").replace(/[^\p{L}\p{N}]/gu,"");const file=f(S.first)+f(S.last)+"_Week1Workshop.pdf";d.setProperties({title:"Week 1 Workshop, "+nm});d.save(file);return file}
 $("#pdf").onclick=()=>{const p=problems(),m=$("#missing");$("#done").textContent="";
