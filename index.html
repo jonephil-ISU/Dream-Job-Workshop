@@ -108,7 +108,7 @@ header .ghost{color:#fff}
 <div id="cues"></div></section>
 
 <section class="card" id="s7"><h2>Turn it in</h2>
-<p>You upload <strong>two PDFs</strong>: this workshop and your job posting.</p><ol><li>Download your workshop PDF below.</li><li>Find the job posting PDF you saved in Stop 3.</li><li>Upload both in Canvas, in the same submission.</li><li>Record your Panopto video with your notes, the posting and the company page open.</li></ol>
+<p>You turn in <strong>two PDFs</strong>, each in its own Canvas assignment.</p><ol><li>Download your workshop PDF below. Upload it to <strong>Dream Job Workshop</strong>.</li><li>Find the job posting PDF you saved in Stop 3. Upload it to <strong>Dream Job Posting</strong>.</li><li>Record your Panopto video with your notes, the posting and the company page open.</li></ol>
 <button type="button" class="main" id="pdf">Download my workshop PDF</button>
 <div id="missing" role="alert"></div><div id="done" role="status"></div>
 <p style="margin-top:26px"><button type="button" class="ghost" id="clear">Clear everything</button></p></section>
@@ -561,6 +561,6 @@ function makePDF(){const {jsPDF}=window.jspdf,d=new jsPDF({unit:"pt",format:"let
  const f=x=>words(x).join("").replace(/[^\p{L}\p{N}]/gu,"");const file=f(S.first)+f(S.last)+"_Week1Workshop.pdf";d.setProperties({title:"Week 1 Workshop, "+nm});d.save(file);return file}
 $("#pdf").onclick=()=>{const p=problems(),m=$("#missing");$("#done").textContent="";
  if(p.length){m.innerHTML="<strong>Not yet. You still need:</strong><ul>"+p.map(x=>`<li><a href="#s${x[0]}">${x[0]?"Stop "+x[0]+": ":""}${x[1]}</a></li>`).join("")+"</ul>";return}
- m.textContent="";try{const f=makePDF();$("#done").textContent="Your PDF is in your Downloads folder as "+f+". Open it and check it. Then upload it in Canvas along with your job posting PDF, and go record your video."}catch(e){m.textContent="The PDF did not work. Refresh this page (your answers are saved) and try again."}};
+ m.textContent="";try{const f=makePDF();$("#done").textContent="Your PDF is in your Downloads folder as "+f+". Open it and check it. Then upload it to Dream Job Workshop in Canvas, upload your posting to Dream Job Posting, and go record your video."}catch(e){m.textContent="The PDF did not work. Refresh this page (your answers are saved) and try again."}};
 fill();
 </script></body></html>
