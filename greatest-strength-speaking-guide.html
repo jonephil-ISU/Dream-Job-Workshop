@@ -439,7 +439,7 @@ s:t=>/\b(always|usually|every ?day|all the time|a lot)\b/i.test(t)?["That sounds
 t:t=>wc(t)>30?["One sentence. Just what you had to get done.",0]:wc(t)>4?["Clear.",1]:null,
 r:t=>/\d|first (try|time|check)|zero|\bno\b|none|half|twice/i.test(t)?["Good. That's something they can hold on to.",1]:wc(t)>4?["Can you put a number on it? How many, how fast, how much less? If not, leave it.",0]:null,
 j:t=>wc(t)>5?["That's your closer.",1]:null};
-const act=t=>/\b(we|we're|we'd|our team|they|us)\b/i.test(t)?["They're hiring you, not the group. What did you do?",0]:t&&wc(t)<5?["Say a little more. What did you use, or how did you know?",0]:wc(t)>=5?["Good.",1]:null;N.a1=N.a2=N.a3=act;
+const act=t=>/^((and|then|first),? )*(we|our|they|the team)\b/i.test(t)?["They're hiring you, not the group. What did you do?",0]:t&&wc(t)<5?["Say a little more. What did you use, or how did you know?",0]:wc(t)>=5?["Good.",1]:null;N.a1=N.a2=N.a3=act;
 const kw=t=>wc(t)>9?["Too many. Cut it to the words you'd need if you froze.",0]:null;N.ks=N.kt=N.ka=N.kr=kw;
 const KWS=[["S","ks"],["T","kt"],["A","ka"],["R","kr"]],SAID=["s","t","a","r"],TOP="Strength",ENDS="Then: why you'd be good at this job",ENDP="End: why I'd be good at this job",FOOT="Say I, not we. Most of your time goes to the Action. Say your last line and stop.",FILE="_Greatest_Strength_Cheat_Sheet.pdf",SHORT="Go back to your Action. What else did you do?",TRIM="Trim the Situation.",CUT="Cut the Situation first, never the Action.",REQ={st:"your strength",s:"the Situation",t:"the Task",a1:"your first Action",r:"the Result",j:"why you'd be good at the job",ks:"Situation keywords",kt:"Task keywords",ka:"Action keywords",kr:"Result keywords"};
 //COMMON
