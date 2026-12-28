@@ -464,7 +464,7 @@ function makePDF(){const {jsPDF}=window.jspdf,d=new jsPDF({unit:"pt",format:"let
  put("TALK FROM THESE",10.5,1,"#b84300",4);put(TOP+": "+v("st"),15,1,"#1a1a2e",5);
  KWS.forEach(x=>{const y0=y;put(v(x[1]),16,0,"#1a1a2e",6,26);d.setFont("L","bold").setFontSize(17).setTextColor("#ff6b1a").text(x[0],M,y0+15.5)});
  if(ENDP)put(ENDP,13,0,"#1a1a2e",8);d.setDrawColor("#d9dde3").setLineWidth(1).line(M,y,M+W,y);y+=10;
- put("MY WHOLE ANSWER",10.5,1,"#b84300",4);full().forEach(x=>put(x,11.5,0,"#1a1a2e",5));y+=2;put(FOOT,10,0,"#555a66",0);
+ put("MY WHOLE ANSWER",10.5,1,"#b84300",4);const P=parts();if(P.open)put(P.open,11.5,1,"#1a1a2e",6);[["S",P.s],["T",P.t],["A",P.a],["R",P.r]].forEach(([L,t])=>{if(!t)return;t.split(/ (?=Then, I |And then, I )/).forEach((m,i,q)=>{if(!i){if(y+16>745){d.addPage();y=46}d.setFont("L","bold").setFontSize(13).setTextColor("#ff6b1a").text(L,M,y+11.5)}put(m,11.5,0,"#1a1a2e",i<q.length-1?3:7,26)})});y+=2;put(FOOT,10,0,"#555a66",0);
  const n=(clean(v("name")).replace(/[^\p{L}\p{N}]/gu,"")||"My")+FILE;d.setProperties({title:TITLE+" cheat sheet"});d.save(n);return n}
 $("#pdf").onclick=()=>{const L=REQ,m=Object.keys(L).filter(i=>!v(i));$("#done").textContent="";if(m.length){$("#missing").textContent="Almost. You still need: "+m.map(i=>L[i]).join(", ")+".";$("#"+m[0]).focus();return}$("#missing").textContent="";try{$("#done").textContent="Your cheat sheet is in your Downloads folder as "+makePDF()+". Now say it from your keywords a few more times before you record."}catch(e){$("#done").textContent="The download did not work. Try a different browser."}};
 paint();</script></body></html>
