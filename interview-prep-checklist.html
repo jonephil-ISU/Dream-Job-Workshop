@@ -23659,6 +23659,25 @@ var __async = (__this, __arguments, generator) => {
     checklistBlock('followup');
     fieldBlock("Detail to mention", state.followupDetail);
 
+    /* How to do this again: only in the saved file */
+    children.push(new D.Paragraph({ pageBreakBefore:true, spacing:{after:160}, border:{ bottom:{ color:ORANGE, space:4, style:D.BorderStyle.SINGLE, size:18 } }, children:[ new D.TextRun({text:"How to Do This Again", bold:true, color:NAVY, size:34}) ] }));
+    function againText(t){ children.push(new D.Paragraph({ spacing:{after:80, line:280}, children:[ new D.TextRun({text:t, size:21, color:DARK}) ] })); }
+    function againHead(t){ children.push(new D.Paragraph({ keepNext:true, spacing:{before:180, after:60}, children:[ new D.TextRun({text:t, bold:true, color:ORANGE, size:22}) ] })); }
+    function againList(a){ a.forEach(function(t,i){ children.push(new D.Paragraph({ spacing:{after:60, line:280}, indent:{left:360, hanging:360}, children:[ new D.TextRun({text:(i+1)+".  ", bold:true, color:ORANGE, size:21}), new D.TextRun({text:t, size:21, color:DARK}) ] })); }); }
+    againText("Every interview is a different company, so your answers here only work once. Here's how to get ready for the next one.");
+    againHead("WHEN TO REDO IT"); againText("As soon as you get the call for an interview.");
+    againHead("BEFORE THE INTERVIEW"); againList([
+      "Look up the company. What are their goals, and what's new with them? What does this kind of job usually pay?",
+      "Match your skills to the posting. Be specific about where you used them.",
+      "Pick your clothes. Dress one level above the job. In a trade, bring your work gear too.",
+      "Know where you're going. Get the address or the video link, and have a backup plan.",
+      "Pick your stories and say them out loud. Situation, Task, Action, Result. Action is the biggest part. Two minutes is the maximum.",
+      "Write three questions to ask them about the job and the team. Save salary for when there's an offer."]);
+    againHead("AFTER THE INTERVIEW"); againList(["Write down one specific thing you talked about.", "Send a thank-you email within 24 hours, and mention that one thing."]);
+    againHead("START A NEW ONE"); againText("Open the checklist and type over your old answers:");
+    children.push(new D.Paragraph({ spacing:{after:80}, children:[ new D.ExternalHyperlink({ link:"https://jonephil-isu.github.io/Dream-Job-Workshop/interview-prep-checklist.html", children:[ new D.TextRun({text:"https://jonephil-isu.github.io/Dream-Job-Workshop/interview-prep-checklist.html", color:"0B4A8F", underline:{}, size:21}) ] }) ] }));
+    againText("Put the company's name and the date in the name when you save it. Keep it in your career portfolio.");
+
     const doc = new D.Document({
       sections:[{ properties:{ page:{ margin:{top:1080,bottom:1080,left:1080,right:1080} } }, children: children }]
     });
